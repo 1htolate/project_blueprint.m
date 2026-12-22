@@ -1,4 +1,5 @@
 import { MAX_MEMBERS, MEMBERS } from '../lib/config';
+import Link from 'next/link';
 
 const seats = Array.from({ length: MAX_MEMBERS }, (_, i) => i < MEMBERS);
 
@@ -26,7 +27,7 @@ export default function Home() {
         <h2>Faire Anteile</h2>
         <p>Wer Idee, Umsetzung, Kapital, Netzwerk oder Strategie einbringt, soll das nachvollziehbar dokumentiert sehen.</p>
         <h2>Zugang</h2>
-        <p>Per Einladung oder Bewerbung. Die Aufnahme ist noch nicht eröffnet.</p>
+        <p>Per Einladungscode und Codename. <Link href="/zugang">Zum Zugang →</Link></p>
       </section>
     </main>
   );
