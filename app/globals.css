@@ -1,0 +1,23 @@
+:root {
+  --ink: #14201c;
+  --stone: #1d2c27;
+  --bone: #e8e4d8;
+  --muted: #a3b0a8;
+  --brass: #c2a14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--ink);
+  color: var(--bone);
+  font: 1.0625rem/1.65 'Iowan Old Style', Palatino, 'Palatino Linotype', Georgia, serif;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 4rem 1.5rem; }
+h1 { font-size: clamp(3rem, 14vw, 6rem); font-weight: 400; line-height: 1; }
+h2 { color: var(--brass); font-size: 1.35rem; font-weight: 400; margin-top: 2rem; }
+.lead { margin-top: 1.5rem; max-width: 32rem; color: var(--muted); }
+section { margin-top: 3.5rem; border-top: 1px solid var(--stone); padding-top: 2rem; }
+.count { font-size: 1.25rem; margin-bottom: 1.25rem; }
+.seats { display: grid; grid-template-columns: repeat(15, 1fr); gap: 0.5rem; }
+.seats i { aspect-ratio: 1; border: 1px solid var(--brass); border-radius: 50% 50% 0 0; opacity: 0.55; }
+.seats i.taken { background: var(--brass); opacity: 1; }
