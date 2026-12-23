@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { sql } from '../../lib/db';
+import { tooMany } from '../../lib/ratelimit';
 import { checkPassword, createSession, endSession, hash, hashPassword, isOpen } from '../../lib/session';
 
 export async function enter(_state, form) {
@@ -12,6 +13,9 @@ export async function enter(_state, form) {
   if (!isOpen()) return { error: 'Der Zugang ist noch nicht eröffnet.' };
   if (!/^[A-Za-z0-9ÄÖÜäöüß_-]{3,20}$/.test(codename)) return { error: 'Codename: 3 bis 20 Zeichen, nur Buchstaben, Ziffern, _ und -.' };
   if (password.length < 12 || password.length > 100) return { error: 'Passwort: 12 bis 100 Zeichen.' };
+
+  const target = form.get('mode') === 'login' ? codename.toLowerCase() : 'join';
+  if (await tooMany(target)) return { error: 'Zu viele Versuche. Warte 15 Minuten.' };
 
   let member;
   if (form.get('mode') === 'login') {
