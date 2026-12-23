@@ -1,23 +1,18 @@
-:root {
-  --ink: #14201c;
-  --stone: #1d2c27;
-  --bone: #e8e4d8;
-  --muted: #a3b0a8;
-  --brass: #c2a14e;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  background: var(--ink);
-  color: var(--bone);
-  font: 1.0625rem/1.65 'Iowan Old Style', Palatino, 'Palatino Linotype', Georgia, serif;
-}
-main { max-width: 40rem; margin: 0 auto; padding: 4rem 1.5rem; }
-h1 { font-size: clamp(3rem, 14vw, 6rem); font-weight: 400; line-height: 1; }
-h2 { color: var(--brass); font-size: 1.35rem; font-weight: 400; margin-top: 2rem; }
-.lead { margin-top: 1.5rem; max-width: 32rem; color: var(--muted); }
-section { margin-top: 3.5rem; border-top: 1px solid var(--stone); padding-top: 2rem; }
-.count { font-size: 1.25rem; margin-bottom: 1.25rem; }
-.seats { display: grid; grid-template-columns: repeat(15, 1fr); gap: 0.5rem; }
-.seats i { aspect-ratio: 1; border: 1px solid var(--brass); border-radius: 50% 50% 0 0; opacity: 0.55; }
-.seats i.taken { background: var(--brass); opacity: 1; }
+:root { --ink:#000; --stone:#141414; --bone:#fff; --muted:#bbb; --brass:#fff; color-scheme:dark; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:#000; color:#fff; font:600 1.05rem/1.5 system-ui,-apple-system,Arial,sans-serif; }
+main, .top { max-width:40rem; margin:0 auto; padding:2rem 1.25rem; }
+h1 { font-size:clamp(3rem,14vw,5.5rem); font-weight:900; line-height:1; text-transform:uppercase; }
+h2 { font-size:1.4rem; font-weight:900; text-transform:uppercase; margin:1.5rem 0 .75rem; }
+a { color:#fff; }
+input,button,textarea,select { border-radius:0 !important; font-weight:700 !important; }
+.lead { color:var(--muted); margin-top:1rem; }
+section { margin-top:2rem; border:2px solid #fff; padding:1.25rem; }
+.count { font-size:1.25rem; font-weight:900; margin-bottom:1rem; }
+.seats { display:grid; grid-template-columns:repeat(15,1fr); gap:.35rem; }
+.seats i { aspect-ratio:1; border:1px solid #777; }
+.seats i.taken { background:#fff; border-color:#fff; }
+.nav { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; }
+.nav a { border:2px solid #fff; padding:.75rem .25rem; text-align:center; text-decoration:none; text-transform:uppercase; font-size:.85rem; font-weight:900; }
+.tag { display:inline-block; border:1px solid #fff; padding:.1rem .5rem; margin:0 .4rem .4rem 0; }
+.post { border-top:1px solid #444; padding:.6rem 0; overflow-wrap:anywhere; }
