@@ -10,10 +10,11 @@ export default async function VaultLayout({ children }) {
   return (
     <>
       <div className="top">
-        <nav className="nav" aria-label="Vault">
+        <nav className="nav nav-4" aria-label="Vault">
           <Link href="/vault">Ideen</Link>
           <Link href="/vault/lounge">Lounge</Link>
           <Link href="/vault/markt">Markt</Link>
+          <Link href="/vault/chancen">Chancen</Link>
         </nav>
         <section aria-live="polite">
           <p className="count">Online: {online.length}</p>
