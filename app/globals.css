@@ -138,9 +138,22 @@ section {
   grid-template-columns: repeat(2, 1fr);
 }
 
+.nav.nav-5 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 @media (min-width: 420px) {
   .nav.nav-4 {
     grid-template-columns: repeat(4, 1fr);
+  }
+  .nav.nav-5 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 560px) {
+  .nav.nav-5 {
+    grid-template-columns: repeat(5, 1fr);
   }
 }
 
@@ -150,7 +163,7 @@ section {
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
-  font-size: clamp(0.7rem, 2.6vw, 0.85rem);
+  font-size: clamp(0.65rem, 2.4vw, 0.8rem);
   font-weight: 900;
   display: grid;
   place-items: center;
