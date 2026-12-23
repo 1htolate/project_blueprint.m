@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { sql } from '../lib/db';
+import { t } from '../lib/i18n';
 
 export const dynamic = 'force-dynamic';
 
 export default async function Home() {
+  const { m } = await t();
   let count = null;
   try {
     [{ count }] = await sql`select count(*)::int as count from members`;
@@ -11,14 +13,11 @@ export default async function Home() {
 
   return (
     <main>
-      <h1>Die Loge</h1>
-      <p className="lead">
-        Ein geschlossener Kreis für Unternehmer und Macher. Du trittst unter einem
-        Codenamen auf, und deine Arbeit spricht für dich.
-      </p>
+      <h1>{m.siteTitle}</h1>
+      <p className="lead">{m.homeLead}</p>
       {count !== null ? (
-        <section aria-label="Mitgliederstand">
-          <p className="count">{count} von 150 Plätzen belegt</p>
+        <section aria-label="Members">
+          <p className="count">{m.seats(count)}</p>
           <div className="seats" aria-hidden="true">
             {Array.from({ length: 150 }, (_, i) => (
               <i key={i} className={i < count ? 'taken' : ''} />
@@ -27,13 +26,13 @@ export default async function Home() {
         </section>
       ) : (
         <section>
-          <p className="empty">Mitgliederstand wird geladen …</p>
+          <p className="empty">{m.seatsLoading}</p>
         </section>
       )}
       <section>
-        <p className="lead">Zugang nur mit Einladung und Codename.</p>
+        <p className="lead">{m.accessOnly}</p>
         <p style={{ marginTop: '1rem' }}>
-          <Link href="/zugang">Zum Zugang →</Link>
+          <Link href="/zugang">{m.toAccess}</Link>
         </p>
       </section>
     </main>

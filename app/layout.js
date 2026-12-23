@@ -1,9 +1,14 @@
 import './globals.css';
+import { getLang, t } from '../lib/i18n';
+import LangSwitch from './lang-switch';
 
-export const metadata = {
-  title: 'Die Loge',
-  description: 'Ein geschlossener Kreis für 150 Unternehmer und Macher.',
-};
+export async function generateMetadata() {
+  const { m } = await t();
+  return {
+    title: m.siteTitle,
+    description: m.siteDesc,
+  };
+}
 
 export const viewport = {
   width: 'device-width',
@@ -11,10 +16,17 @@ export const viewport = {
   themeColor: '#000000',
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const lang = await getLang();
+  const { m } = await t();
   return (
-    <html lang="de">
-      <body>{children}</body>
+    <html lang={lang}>
+      <body>
+        <div className="lang-bar">
+          <LangSwitch lang={lang} label={m.language} />
+        </div>
+        {children}
+      </body>
     </html>
   );
 }
