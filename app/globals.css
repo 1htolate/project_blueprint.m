@@ -16,3 +16,17 @@ section { margin-top:2rem; border:2px solid #fff; padding:1.25rem; }
 .nav a { border:2px solid #fff; padding:.75rem .25rem; text-align:center; text-decoration:none; text-transform:uppercase; font-size:.85rem; font-weight:900; }
 .tag { display:inline-block; border:1px solid #fff; padding:.1rem .5rem; margin:0 .4rem .4rem 0; }
 .post { border-top:1px solid #444; padding:.6rem 0; overflow-wrap:anywhere; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rein { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  @keyframes blink { 50% { opacity:.35; } }
+  h1, h2, main > p, main > form, section { animation: rein .25s ease-out both; }
+  section:nth-of-type(2) { animation-delay:.05s; }
+  section:nth-of-type(3) { animation-delay:.1s; }
+  .post, .tag { animation: rein .2s ease-out both; }
+  .top .count { animation: blink 2s ease-in-out infinite; }
+  a, button, input, textarea, select { transition: transform .12s, background-color .12s, color .12s; }
+  button:hover, .nav a:hover { transform: translateY(-2px); }
+  button:active, .nav a:active { transform: scale(.96); }
+  .nav a:hover { background:#fff; color:#000; }
+}
