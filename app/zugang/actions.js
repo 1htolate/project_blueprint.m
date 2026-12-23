@@ -15,7 +15,7 @@ export async function enter(_state, form) {
   if (password.length < 12 || password.length > 100) return { error: 'Passwort: 12 bis 100 Zeichen.' };
 
   const target = form.get('mode') === 'login' ? codename.toLowerCase() : 'join';
-  if (await tooMany(target)) return { error: 'Zu viele Versuche. Warte 15 Minuten.' };
+  if (await tooMany(target, code)) return { error: 'Zu viele Versuche. Warte 15 Minuten.' };
 
   let member;
   if (form.get('mode') === 'login') {

@@ -10,8 +10,9 @@ const text = (form, key, max) => String(form.get(key) ?? '').trim().slice(0, max
 export async function invite() {
   const me = await requireMember();
   const code = randomBytes(16).toString('hex');
-  const rows = await sql`insert into invites (hash, creator)
-    select ${hash(code)}, ${me.id} where (select count(*) from invites where creator = ${me.id}) < 3 returning 1`;
+  const rows = await sql`with m as (
+      update members set invites_used = invites_used + 1 where id = ${me.id} and invites_used < 3 returning id)
+    insert into invites (hash, creator) select ${hash(code)}, id from m returning 1`;
   return rows.length ? { code } : { error: 'Du hast deine 3 Einladungen verbraucht.' };
 }
 
