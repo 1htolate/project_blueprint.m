@@ -20,6 +20,33 @@ body {
   min-height: 100dvh;
 }
 
+.lang-bar {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lang button {
+  width: auto;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.75rem;
+  background: transparent;
+  color: #fff;
+  border: 1px solid #777;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.lang button:hover {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+}
+
 main,
 .top {
   max-width: 40rem;
@@ -32,6 +59,7 @@ main,
   .top {
     padding: 2rem 1.25rem calc(2.5rem + env(safe-area-inset-bottom));
   }
+  .lang-bar { padding: 0.75rem 1.25rem 0; }
 }
 
 h1 {
