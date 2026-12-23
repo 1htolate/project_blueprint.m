@@ -10,14 +10,17 @@ export default async function VaultLayout({ children }) {
   return (
     <>
       <div className="top">
-        <nav className="nav">
+        <nav className="nav" aria-label="Vault">
           <Link href="/vault">Ideen</Link>
           <Link href="/vault/lounge">Lounge</Link>
           <Link href="/vault/markt">Markt</Link>
         </nav>
-        <section>
+        <section aria-live="polite">
           <p className="count">Online: {online.length}</p>
-          {online.map((m) => <span className="tag" key={m.codename}>■ {m.codename}</span>)}
+          {online.length === 0 && <p className="empty">Niemand sonst ist gerade sichtbar.</p>}
+          {online.map((m) => (
+            <span className="tag" key={m.codename}>■ {m.codename}</span>
+          ))}
         </section>
       </div>
       {children}

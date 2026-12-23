@@ -1,9 +1,75 @@
-.form { display: grid; gap: 1.25rem; margin-top: 2rem; }
-.form label { display: grid; gap: 0.4rem; }
-.form input, .form button { font: inherit; padding: 0.75rem; border: 1px solid var(--brass); border-radius: 2px; }
-.form input { background: var(--stone); color: var(--bone); }
-.form button { background: var(--brass); color: var(--ink); cursor: pointer; }
-.form button:hover { filter: brightness(1.1); }
-.form button:disabled { opacity: 0.6; }
-.form :focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
-.form textarea, .form select { font: inherit; padding: 0.75rem; background: var(--stone); color: var(--bone); border: 1px solid var(--brass); }
+.form {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.form input,
+.form button,
+.form textarea,
+.form select {
+  font: inherit;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--brass);
+  border-radius: 0;
+}
+
+.form input,
+.form textarea,
+.form select {
+  background: var(--stone);
+  color: var(--bone);
+}
+
+.form textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.form button {
+  background: var(--brass);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.form button[type="button"] {
+  background: transparent;
+  color: var(--bone);
+  border: 2px solid var(--brass);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+.form button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.form button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.form :focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 3px;
+}
+
+.form [role="alert"] {
+  border: 2px solid #fff;
+  padding: 0.75rem 0.9rem;
+  background: #111;
+  margin: 0;
+  font-weight: 600;
+}
