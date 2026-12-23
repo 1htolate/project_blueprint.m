@@ -9,14 +9,22 @@ export default async function Lounge() {
   return (
     <main>
       <h2>Lounge</h2>
-      <form action={post} className={s.form}>
+      <p className="lead">Kurze Nachrichten an die Loge – unter deinem Codenamen.</p>
+      <form action={post} className={s.form} aria-label="Nachricht senden">
         <input type="hidden" name="kind" value="chat" />
-        <input name="body" required maxLength={500} placeholder="Nachricht schreiben" />
+        <label>
+          Nachricht
+          <input name="body" required maxLength={500} placeholder="Nachricht schreiben" autoComplete="off" />
+        </label>
         <button>Senden</button>
       </form>
-      <section>
-        {rows.length === 0 && <p>Noch still hier.</p>}
-        {rows.map((r) => <p className="post" key={r.id}>{r.codename}: {r.body}</p>)}
+      <section aria-label="Nachrichten">
+        {rows.length === 0 && <p className="empty">Noch still hier.</p>}
+        {rows.map((r) => (
+          <p className="post" key={r.id}>
+            <strong>{r.codename}</strong>: {r.body}
+          </p>
+        ))}
       </section>
     </main>
   );

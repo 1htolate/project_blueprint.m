@@ -16,20 +16,41 @@ export default async function Vault() {
     <main>
       <h2>The Vault</h2>
       <p>Willkommen, {me.codename}.</p>
-      <section>
-        {ideas.length === 0 && <p>Noch keine Idee. Mach den Anfang.</p>}
-        {ideas.map((i) => <p key={i.id}><Link href={`/vault/${i.id}`} style={{ color: 'var(--brass)' }}>{i.title}</Link> von {i.codename}</p>)}
+      <section aria-label="Ideen">
+        <h2>Ideen</h2>
+        {ideas.length === 0 && (
+          <p className="empty">Noch keine Idee. Mach den Anfang.</p>
+        )}
+        {ideas.map((i) => (
+          <p className="post" key={i.id}>
+            <Link href={`/vault/${i.id}`}>{i.title}</Link>
+            <span className="lead"> · {i.codename}</span>
+          </p>
+        ))}
       </section>
       <section>
         <h2>Idee vorstellen</h2>
         <form action={pitch} className={s.form}>
-          <label>Titel<input name="title" required maxLength={100} /></label>
-          <label>Beschreibung<textarea name="body" rows={5} required maxLength={3000} /></label>
+          <label>
+            Titel
+            <input name="title" required maxLength={100} autoComplete="off" />
+          </label>
+          <label>
+            Beschreibung
+            <textarea name="body" rows={5} required maxLength={3000} />
+          </label>
           <button>Idee veröffentlichen</button>
         </form>
       </section>
-      <section><Invite /></section>
-      <section><form action={leave} className={s.form}><button>Abmelden</button></form></section>
+      <section>
+        <h2>Einladung</h2>
+        <Invite />
+      </section>
+      <section>
+        <form action={leave} className={s.form}>
+          <button type="submit">Abmelden</button>
+        </form>
+      </section>
     </main>
   );
 }

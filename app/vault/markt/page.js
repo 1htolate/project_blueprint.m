@@ -9,14 +9,29 @@ export default async function Markt() {
   return (
     <main>
       <h2>Markt</h2>
-      <form action={post} className={s.form}>
-        <select name="kind"><option>Suche</option><option>Biete</option></select>
-        <textarea name="body" required maxLength={500} rows={3} placeholder="Was suchst oder bietest du?" />
+      <p className="lead">Suche oder biete Kapital, Netzwerk, Umsetzung – ohne Klarnamen.</p>
+      <form action={post} className={s.form} aria-label="Markt-Eintrag">
+        <label>
+          Art
+          <select name="kind">
+            <option>Suche</option>
+            <option>Biete</option>
+          </select>
+        </label>
+        <label>
+          Beschreibung
+          <textarea name="body" required maxLength={500} rows={3} placeholder="Was suchst oder bietest du?" />
+        </label>
         <button>Eintragen</button>
       </form>
-      <section>
-        {rows.length === 0 && <p>Noch keine Einträge.</p>}
-        {rows.map((r) => <p className="post" key={r.id}><span className="tag">{r.kind}</span>{r.codename}: {r.body}</p>)}
+      <section aria-label="Einträge">
+        {rows.length === 0 && <p className="empty">Noch keine Einträge.</p>}
+        {rows.map((r) => (
+          <p className="post" key={r.id}>
+            <span className="tag">{r.kind}</span>
+            <strong>{r.codename}</strong>: {r.body}
+          </p>
+        ))}
       </section>
     </main>
   );
