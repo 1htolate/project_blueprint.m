@@ -76,7 +76,6 @@ select {
   color: inherit;
 }
 
-/* Touch-freundliche Mindestgröße */
 button,
 .nav a,
 input,
@@ -135,13 +134,23 @@ section {
   margin-bottom: 0.25rem;
 }
 
+.nav.nav-4 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 420px) {
+  .nav.nav-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 .nav a {
   border: 2px solid #fff;
   padding: 0.75rem 0.25rem;
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
-  font-size: clamp(0.75rem, 2.8vw, 0.85rem);
+  font-size: clamp(0.7rem, 2.6vw, 0.85rem);
   font-weight: 900;
   display: grid;
   place-items: center;
@@ -183,7 +192,6 @@ section {
   background: #111;
 }
 
-/* Formular-Basis (auch außerhalb des Modules) */
 form label {
   display: grid;
   gap: 0.4rem;
