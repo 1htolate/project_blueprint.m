@@ -28,6 +28,11 @@ export async function enter(_state, form) {
       return { error: 'Codename or password is incorrect.' };
     }
   } else {
+    if (password.toLowerCase().includes(codename.toLowerCase()) || new Set(password).size < 6) {
+      return {
+        error: 'Password too weak: do not use your codename, use more varied characters.',
+      };
+    }
     const pw = hashPassword(password);
     const founder = Boolean(process.env.INVITE_CODE) && code === process.env.INVITE_CODE;
     try {
