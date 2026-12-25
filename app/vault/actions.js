@@ -13,7 +13,7 @@ export async function invite() {
   const rows = await sql`with m as (
       update members set invites_used = invites_used + 1 where id = ${me.id} and invites_used < 3 returning id)
     insert into invites (hash, creator) select ${hash(code)}, id from m returning 1`;
-  return rows.length ? { code } : { error: 'Du hast deine 3 Einladungen verbraucht.' };
+  return rows.length ? { code } : { error: 'You have used all 3 invites.' };
 }
 
 export async function pitch(form) {
@@ -33,7 +33,6 @@ export async function contribute(form) {
   revalidatePath(`/vault/${idea}`);
 }
 
-// Niemand bestätigt den eigenen Beitrag. Gründerbeiträge bestätigt ein bereits bestätigtes Teammitglied.
 export async function confirm(form) {
   const me = await requireMember();
   await sql`update contributions c set confirmed = true from ideas i

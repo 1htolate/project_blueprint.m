@@ -56,22 +56,17 @@ export default async function Vault({ searchParams }) {
 
   return (
     <main>
-      <h2>{m.vaultTitle}</h2>
-      <p>{m.welcome(me.codename)}</p>
+      <header className="page-head">
+        <h2>{m.vaultTitle}</h2>
+        <p className="lead">{m.welcome(me.codename)}</p>
+      </header>
 
       <section aria-label={m.findIdeas}>
         <h2>{m.findIdeas}</h2>
         <form method="get" className={s.form} role="search">
           <label>
             {m.search}
-            <input
-              name="q"
-              type="search"
-              defaultValue={q}
-              maxLength={80}
-              placeholder={m.searchPh}
-              autoComplete="off"
-            />
+            <input name="q" type="search" defaultValue={q} maxLength={80} placeholder={m.searchPh} autoComplete="off" />
           </label>
           <label>
             {m.sort}
@@ -82,9 +77,7 @@ export default async function Vault({ searchParams }) {
           </label>
           <button type="submit">{m.filter}</button>
           {(q || sort === 'oldest') && (
-            <p>
-              <Link href="/vault">{m.resetFilter}</Link>
-            </p>
+            <p><Link href="/vault">{m.resetFilter}</Link></p>
           )}
         </form>
       </section>
@@ -96,9 +89,7 @@ export default async function Vault({ searchParams }) {
         {ideas.map((i) => (
           <p className="post" key={i.id}>
             <Link href={`/vault/${i.id}`}>{i.title}</Link>
-            <span className="lead">
-              {' '}· {i.codename}{' '}· {m.contrib(i.contributions)}
-            </span>
+            <span className="lead"> · {i.codename} · {m.contrib(i.contributions)}</span>
           </p>
         ))}
       </section>

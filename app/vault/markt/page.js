@@ -3,32 +3,45 @@ import { requireMember } from '../../../lib/session';
 import { post } from '../board';
 import s from '../../zugang/zugang.module.css';
 
-export default async function Markt() {
+export default async function Market() {
   await requireMember();
-  const rows = await sql`select p.id, p.kind, p.body, m.codename from posts p join members m on m.id = p.member where p.kind in ('Suche', 'Biete') order by p.id desc limit 50`;
+  const rows = await sql`
+    select p.id, p.kind, p.body, m.codename
+    from posts p join members m on m.id = p.member
+    where p.kind in ('Seeking', 'Offering', 'Suche', 'Biete')
+    order by p.id desc limit 50`;
+
   return (
     <main>
-      <h2>Markt</h2>
-      <p className="lead">Suche oder biete Kapital, Netzwerk, Umsetzung – ohne Klarnamen.</p>
-      <form action={post} className={s.form} aria-label="Markt-Eintrag">
-        <label>
-          Art
-          <select name="kind">
-            <option>Suche</option>
-            <option>Biete</option>
-          </select>
-        </label>
-        <label>
-          Beschreibung
-          <textarea name="body" required maxLength={500} rows={3} placeholder="Was suchst oder bietest du?" />
-        </label>
-        <button>Eintragen</button>
-      </form>
-      <section aria-label="Einträge">
-        {rows.length === 0 && <p className="empty">Noch keine Einträge.</p>}
+      <header className="page-head">
+        <h2>Market</h2>
+        <p className="lead">Quick seek / offer posts for capital, network, or execution — no real names.</p>
+      </header>
+
+      <section>
+        <h2>New post</h2>
+        <form action={post} className={s.form} aria-label="Market post">
+          <label>
+            Type
+            <select name="kind">
+              <option value="Seeking">Seeking</option>
+              <option value="Offering">Offering</option>
+            </select>
+          </label>
+          <label>
+            Description
+            <textarea name="body" required maxLength={500} rows={3} placeholder="What are you seeking or offering?" />
+          </label>
+          <button>Post</button>
+        </form>
+      </section>
+
+      <section aria-label="Listings">
+        <h2>Listings</h2>
+        {rows.length === 0 && <p className="empty">No listings yet.</p>}
         {rows.map((r) => (
           <p className="post" key={r.id}>
-            <span className="tag">{r.kind}</span>
+            <span className="tag">{r.kind === 'Suche' ? 'Seeking' : r.kind === 'Biete' ? 'Offering' : r.kind}</span>
             <strong>{r.codename}</strong>: {r.body}
           </p>
         ))}

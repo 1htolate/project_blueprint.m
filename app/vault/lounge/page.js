@@ -5,21 +5,34 @@ import s from '../../zugang/zugang.module.css';
 
 export default async function Lounge() {
   await requireMember();
-  const rows = await sql`select p.id, p.body, m.codename from posts p join members m on m.id = p.member where p.kind = 'chat' order by p.id desc limit 50`;
+  const rows = await sql`
+    select p.id, p.body, m.codename
+    from posts p join members m on m.id = p.member
+    where p.kind = 'chat'
+    order by p.id desc limit 50`;
+
   return (
     <main>
-      <h2>Lounge</h2>
-      <p className="lead">Kurze Nachrichten an die Loge – unter deinem Codenamen.</p>
-      <form action={post} className={s.form} aria-label="Nachricht senden">
-        <input type="hidden" name="kind" value="chat" />
-        <label>
-          Nachricht
-          <input name="body" required maxLength={500} placeholder="Nachricht schreiben" autoComplete="off" />
-        </label>
-        <button>Senden</button>
-      </form>
-      <section aria-label="Nachrichten">
-        {rows.length === 0 && <p className="empty">Noch still hier.</p>}
+      <header className="page-head">
+        <h2>Lounge</h2>
+        <p className="lead">Short notes to the circle — under your codename only.</p>
+      </header>
+
+      <section>
+        <h2>Post</h2>
+        <form action={post} className={s.form} aria-label="Send message">
+          <input type="hidden" name="kind" value="chat" />
+          <label>
+            Message
+            <input name="body" required maxLength={500} placeholder="Write a message" autoComplete="off" />
+          </label>
+          <button>Send</button>
+        </form>
+      </section>
+
+      <section aria-label="Messages">
+        <h2>Feed</h2>
+        {rows.length === 0 && <p className="empty">Quiet for now.</p>}
         {rows.map((r) => (
           <p className="post" key={r.id}>
             <strong>{r.codename}</strong>: {r.body}

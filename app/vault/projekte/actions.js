@@ -25,7 +25,7 @@ export async function createProject(f) {
 
 export async function setStatus(f) {
   const me = await requireMember();
-  const status = pick(txt(f, 'status', 20), ['geplant', 'aktiv', 'pausiert', 'abgeschlossen']);
+  const status = pick(txt(f, 'status', 20), ['planned', 'active', 'paused', 'done', 'geplant', 'aktiv', 'pausiert', 'abgeschlossen']);
   await sql`update projects set status = ${status}, updated = now() where id = ${num(f, 'project')} and owner = ${me.id}`;
   done();
 }
@@ -51,7 +51,7 @@ export async function saveTask(f) {
   const me = await requireMember();
   const project = num(f, 'project'), id = num(f, 'id');
   const title = txt(f, 'title', 100), detail = txt(f, 'detail', 1000);
-  const status = pick(txt(f, 'status', 20), ['offen', 'in Arbeit', 'erledigt']);
+  const status = pick(txt(f, 'status', 20), ['open', 'in progress', 'done', 'offen', 'in Arbeit', 'erledigt']);
   const assignee = num(f, 'assignee') || null;
   const due = /^\d{4}-\d{2}-\d{2}$/.test(txt(f, 'due', 10)) ? txt(f, 'due', 10) : null;
   if (!title) return;

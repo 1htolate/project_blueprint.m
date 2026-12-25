@@ -10,17 +10,23 @@ export async function enter(_state, form) {
   const codename = get('codename');
   const password = String(form.get('password') ?? '');
   const code = get('code');
-  if (!isOpen()) return { error: 'Der Zugang ist noch nicht eröffnet.' };
-  if (!/^[A-Za-z0-9ÄÖÜäöüß_-]{3,20}$/.test(codename)) return { error: 'Codename: 3 bis 20 Zeichen, nur Buchstaben, Ziffern, _ und -.' };
-  if (password.length < 12 || password.length > 100) return { error: 'Passwort: 12 bis 100 Zeichen.' };
+  if (!isOpen()) return { error: 'Access is not open yet.' };
+  if (!/^[A-Za-z0-9ÄÖÜäöüß_-]{3,20}$/.test(codename)) {
+    return { error: 'Codename: 3–20 characters, letters, digits, _ and - only.' };
+  }
+  if (password.length < 12 || password.length > 100) {
+    return { error: 'Password: 12–100 characters.' };
+  }
 
   const target = form.get('mode') === 'login' ? codename.toLowerCase() : 'join';
-  if (await tooMany(target, code)) return { error: 'Zu viele Versuche. Warte 15 Minuten.' };
+  if (await tooMany(target, code)) return { error: 'Too many attempts. Wait 15 minutes.' };
 
   let member;
   if (form.get('mode') === 'login') {
     [member] = await sql`select id, pw from members where lower(codename) = lower(${codename})`;
-    if (!member || !checkPassword(password, member.pw)) return { error: 'Codename oder Passwort stimmt nicht.' };
+    if (!member || !checkPassword(password, member.pw)) {
+      return { error: 'Codename or password is incorrect.' };
+    }
   } else {
     const pw = hashPassword(password);
     const founder = Boolean(process.env.INVITE_CODE) && code === process.env.INVITE_CODE;
@@ -36,9 +42,9 @@ export async function enter(_state, form) {
             where s not in (select seat from members) order by s limit 1 returning id`;
     } catch (e) {
       if (e.code !== '23505') throw e;
-      return { error: 'Codename vergeben oder gleichzeitige Anmeldung. Versuch es noch einmal.' };
+      return { error: 'Codename taken or concurrent signup. Try again.' };
     }
-    if (!member) return { error: 'Einladung ungültig, verbraucht oder alle Plätze belegt.' };
+    if (!member) return { error: 'Invite invalid, used, or all seats are taken.' };
   }
   await createSession(member.id);
   redirect('/vault');

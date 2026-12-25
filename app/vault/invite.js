@@ -8,8 +8,12 @@ export default function Invite() {
   const [state, action, pending] = useActionState(invite, {});
   return (
     <form action={action} className={s.form}>
-      <button disabled={pending}>Einladung erzeugen</button>
-      {state.code && <p>Nur jetzt sichtbar: <code style={{ wordBreak: 'break-all' }}>{state.code}</code></p>}
+      <button disabled={pending}>Generate invite</button>
+      {state.code && (
+        <p className="alert">
+          Visible once: <code style={{ wordBreak: 'break-all' }}>{state.code}</code>
+        </p>
+      )}
       {state.error && <p role="alert">{state.error}</p>}
     </form>
   );

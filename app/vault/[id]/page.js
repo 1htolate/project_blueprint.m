@@ -5,6 +5,8 @@ import { requireMember } from '../../../lib/session';
 import { confirm, contribute } from '../actions';
 import s from '../../zugang/zugang.module.css';
 
+const KINDS = ['Idea', 'Execution', 'Capital', 'Network', 'Marketing', 'Strategy'];
+
 export default async function Idea({ params }) {
   const me = await requireMember();
   const id = Number((await params).id);
@@ -24,35 +26,49 @@ export default async function Idea({ params }) {
 
   return (
     <main>
-      <p><Link href="/vault" style={{ color: 'var(--brass)' }}>Zurück zum Vault</Link></p>
-      <h2>{idea.title}</h2>
-      <p style={{ whiteSpace: 'pre-wrap' }}>{idea.body}</p>
+      <p><Link href="/vault">← Back to ideas</Link></p>
+      <header className="page-head">
+        <h2>{idea.title}</h2>
+        <p style={{ whiteSpace: 'pre-wrap' }}>{idea.body}</p>
+      </header>
+
       <section>
-        <h2>Anteile laut bestätigten Punkten</h2>
-        {total === 0 && <p>Noch nichts bestätigt.</p>}
-        {Object.entries(shares).map(([name, p]) => <p key={name}>{name}: {((p / total) * 100).toFixed(1)} %</p>)}
-        <p className="lead">Dokumentation, noch kein Vertrag.</p>
+        <h2>Shares (confirmed points)</h2>
+        {total === 0 && <p className="empty">Nothing confirmed yet.</p>}
+        {Object.entries(shares).map(([name, p]) => (
+          <p key={name}>{name}: {((p / total) * 100).toFixed(1)}%</p>
+        ))}
+        <p className="lead">Internal record only — not a legal contract.</p>
       </section>
+
       <section>
-        <h2>Beiträge</h2>
+        <h2>Contributions</h2>
+        {rows.length === 0 && <p className="empty">No contributions yet.</p>}
         {rows.map((r) => (
-          <div key={r.id}>
-            <p>{r.codename}, {r.kind}, {r.points} Punkte ({r.confirmed ? 'bestätigt' : 'offen'}): {r.note}</p>
+          <div key={r.id} className="post">
+            <p>
+              <strong>{r.codename}</strong> · {r.kind} · {r.points} pts
+              ({r.confirmed ? 'confirmed' : 'pending'}): {r.note}
+            </p>
             {mayConfirm(r) && (
               <form action={confirm} className={s.form}>
                 <input type="hidden" name="id" value={r.id} />
                 <input type="hidden" name="idea" value={id} />
-                <button>Bestätigen</button>
+                <button>Confirm</button>
               </form>
             )}
           </div>
         ))}
+
+        <h2>Add contribution</h2>
         <form action={contribute} className={s.form}>
           <input type="hidden" name="idea" value={id} />
-          <label>Art<select name="kind">{['Idee', 'Umsetzung', 'Kapital', 'Netzwerk', 'Marketing', 'Strategie'].map((k) => <option key={k}>{k}</option>)}</select></label>
-          <label>Was bringst du ein?<textarea name="note" required maxLength={500} /></label>
-          <label>Vorgeschlagene Punkte (1 bis 100)<input name="points" type="number" min="1" max="100" required /></label>
-          <button>Beitrag eintragen</button>
+          <label>Type
+            <select name="kind">{KINDS.map((k) => <option key={k}>{k}</option>)}</select>
+          </label>
+          <label>What are you adding?<textarea name="note" required maxLength={500} /></label>
+          <label>Suggested points (1–100)<input name="points" type="number" min="1" max="100" required /></label>
+          <button>Submit</button>
         </form>
       </section>
     </main>
