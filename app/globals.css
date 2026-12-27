@@ -430,3 +430,42 @@ form button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* —— Copy guard (vault only) —— */
+.guarded {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.guarded input,
+.guarded textarea,
+.guarded code {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.watermark {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-content: space-around;
+  opacity: 0.06;
+}
+
+.watermark span {
+  transform: rotate(-30deg);
+  padding: 2rem;
+  font-weight: 700;
+}
+
+@media print {
+  .guarded {
+    display: none;
+  }
+}
