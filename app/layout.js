@@ -1,9 +1,11 @@
 import './globals.css';
+import { getLang, t } from '../lib/i18n';
+import LangSwitch from './lang-switch';
 
-export const metadata = {
-  title: 'The Lodge',
-  description: 'A closed circle for 150 founders and builders.',
-};
+export async function generateMetadata() {
+  const { m } = await t();
+  return { title: m.siteTitle, description: m.siteDesc };
+}
 
 export const viewport = {
   width: 'device-width',
@@ -11,10 +13,16 @@ export const viewport = {
   themeColor: '#000000',
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const lang = await getLang();
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang={lang}>
+      <body>
+        <div className="lang-bar">
+          <LangSwitch lang={lang} />
+        </div>
+        {children}
+      </body>
     </html>
   );
 }

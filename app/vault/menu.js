@@ -4,16 +4,16 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-const LINKS = [
-  { href: '/vault', label: 'Ideas' },
-  { href: '/vault/signals', label: 'Signals' },
-  { href: '/vault/lounge', label: 'Lounge' },
-  { href: '/vault/markt', label: 'Market' },
-  { href: '/vault/chancen', label: 'Opportunities' },
-  { href: '/vault/projekte', label: 'Projects' },
-];
+export default function Menu({ labels }) {
+  const LINKS = [
+    { href: '/vault', label: labels.navIdeas },
+    { href: '/vault/signals', label: labels.navSignals },
+    { href: '/vault/lounge', label: labels.navLounge },
+    { href: '/vault/markt', label: labels.navMarket },
+    { href: '/vault/chancen', label: labels.navOpps },
+    { href: '/vault/projekte', label: labels.navProjects },
+  ];
 
-export default function Menu() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -60,7 +60,7 @@ export default function Menu() {
           <div className="menu-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />
           <nav className="menu-drawer" aria-label="Vault sections">
             <button type="button" className="menu-close" onClick={() => setOpen(false)}>
-              Close
+              {labels.close}
             </button>
             {LINKS.map((l) => {
               const active =
