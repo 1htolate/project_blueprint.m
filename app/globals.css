@@ -20,17 +20,73 @@ body {
   min-height: 100dvh;
 }
 
+/* Compact language box – top right */
+.lang-bar {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 20;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lang {
+  display: inline-flex;
+  border: 1px solid #777;
+  gap: 0;
+}
+
+.lang button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  font: 700 0.65rem/1 system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  padding: 0.3rem 0.4rem;
+  min-height: 0;
+  min-width: 0;
+  width: auto;
+  color: #999;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid #555;
+}
+
+.lang button:last-child {
+  border-right: 0;
+}
+
+.lang button[aria-pressed="true"],
+.lang button:disabled {
+  color: #fff;
+  background: #222;
+  opacity: 1;
+  cursor: default;
+}
+
+.lang button:not(:disabled):hover {
+  color: #fff;
+  background: #111;
+}
+
 main,
 .top {
   max-width: 40rem;
   margin: 0 auto;
   padding: 1.25rem 1rem calc(2rem + env(safe-area-inset-bottom));
+  padding-top: 2.25rem;
 }
 
 @media (min-width: 480px) {
   main,
   .top {
     padding: 1.75rem 1.25rem calc(2.5rem + env(safe-area-inset-bottom));
+    padding-top: 2.5rem;
+  }
+  .lang-bar {
+    top: 0.65rem;
+    right: 0.75rem;
   }
 }
 
