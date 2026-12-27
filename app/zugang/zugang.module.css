@@ -1,14 +1,13 @@
 .form {
   display: grid;
-  gap: 1rem;
-  margin-top: 1rem;
+  gap: 1.1rem;
+  margin-top: 1.5rem;
 }
 
 .form label {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.4rem;
   font-size: 0.95rem;
-  color: var(--bone);
 }
 
 .form input,
@@ -17,10 +16,10 @@
 .form select {
   font: inherit;
   width: 100%;
-  min-height: 2.6rem;
-  padding: 0.7rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  min-height: 2.75rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--brass);
+  border-radius: 0;
 }
 
 .form input,
@@ -37,20 +36,24 @@
 
 .form button {
   background: var(--brass);
-  color: #fff;
+  color: var(--ink);
   cursor: pointer;
-  font-weight: 600;
-  border-color: var(--brass);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .form button[type="button"] {
   background: transparent;
-  color: var(--brass);
-  border: 1px solid var(--brass);
+  color: var(--bone);
+  border: 2px solid var(--brass);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 700;
 }
 
 .form button:hover:not(:disabled) {
-  filter: brightness(1.05);
+  filter: brightness(1.08);
 }
 
 .form button:disabled {
@@ -59,15 +62,14 @@
 }
 
 .form :focus-visible {
-  outline: 2px solid var(--brass);
-  outline-offset: 2px;
+  outline: 2px solid var(--bone);
+  outline-offset: 3px;
 }
 
 .form [role="alert"] {
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border: 2px solid #fff;
   padding: 0.75rem 0.9rem;
-  background: var(--ink);
+  background: #111;
   margin: 0;
-  color: var(--bone);
+  font-weight: 600;
 }

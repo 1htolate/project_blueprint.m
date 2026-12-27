@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import { sql } from '../../lib/db';
 import { requireMember } from '../../lib/session';
+import Menu from './menu';
 import Refresh from './refresh';
 
 export default async function VaultLayout({ children }) {
@@ -10,13 +10,7 @@ export default async function VaultLayout({ children }) {
   return (
     <>
       <div className="top">
-        <nav className="nav nav-5" aria-label="Vault">
-          <Link href="/vault">Ideas</Link>
-          <Link href="/vault/lounge">Lounge</Link>
-          <Link href="/vault/markt">Market</Link>
-          <Link href="/vault/chancen">Opportunities</Link>
-          <Link href="/vault/projekte">Projects</Link>
-        </nav>
+        <Menu />
         <section aria-live="polite">
           <p className="count">Online: {online.length}</p>
           {online.length === 0 && <p className="empty">No one else is visible right now.</p>}
