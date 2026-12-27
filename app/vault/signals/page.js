@@ -7,6 +7,9 @@ export const metadata = { title: 'Signals' };
 
 export default async function Signals() {
   const me = await requireMember();
+  // Signals are ephemeral: remove anything older than 7 days (Lounge/Market untouched)
+  await sql`delete from posts where kind = 'signal' and created < now() - interval '7 days'`;
+
   const rows = await sql`
     select p.id, p.body, p.member, m.codename,
       to_char(p.created, 'DD Mon, HH24:MI') as time
@@ -21,6 +24,7 @@ export default async function Signals() {
       <header className="page-head">
         <h2>Signals</h2>
         <p className="lead">Short updates and things worth knowing — under your codename only.</p>
+        <p className="lead">Signals disappear after 7 days.</p>
       </header>
 
       <section aria-label="Feed">
