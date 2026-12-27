@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 
 const LINKS = [
   { href: '/vault', label: 'Ideas' },
+  { href: '/vault/signals', label: 'Signals' },
   { href: '/vault/lounge', label: 'Lounge' },
   { href: '/vault/markt', label: 'Market' },
   { href: '/vault/chancen', label: 'Opportunities' },
