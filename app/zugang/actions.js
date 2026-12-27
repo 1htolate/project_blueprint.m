@@ -1,6 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { MAX_MEMBERS } from '../../lib/config';
 import { sql } from '../../lib/db';
 import { tooMany } from '../../lib/ratelimit';
 import { checkPassword, createSession, endSession, hash, hashPassword, isOpen } from '../../lib/session';
@@ -41,9 +42,9 @@ export async function enter(_state, form) {
             select 1, ${codename}, ${pw} where not exists (select 1 from members) returning id`
         : await sql`with inv as (
               update invites set used = true where hash = ${hash(code)} and not used
-              and (select count(*) from members) < 150 returning 1)
+              and (select count(*) from members) < ${MAX_MEMBERS} returning 1)
             insert into members (seat, codename, pw)
-            select s, ${codename}, ${pw} from generate_series(1, 150) s, inv
+            select s, ${codename}, ${pw} from generate_series(1, ${MAX_MEMBERS}) s, inv
             where s not in (select seat from members) order by s limit 1 returning id`;
     } catch (e) {
       if (e.code !== '23505') throw e;

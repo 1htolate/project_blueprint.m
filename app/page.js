@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MAX_MEMBERS } from '../lib/config';
 import { sql } from '../lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -17,9 +18,9 @@ export default async function Home() {
       </p>
       {count !== null ? (
         <section aria-label="Members">
-          <p className="count">{count} of 150 seats taken</p>
+          <p className="count">{count} of {MAX_MEMBERS} seats taken</p>
           <div className="seats" aria-hidden="true">
-            {Array.from({ length: 150 }, (_, i) => (
+            {Array.from({ length: MAX_MEMBERS }, (_, i) => (
               <i key={i} className={i < count ? 'taken' : ''} />
             ))}
           </div>

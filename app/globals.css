@@ -150,14 +150,11 @@ section + section {
   margin-bottom: 0.85rem;
 }
 
+/* 70 seats → 10 columns */
 .seats {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   gap: 0.3rem;
-}
-
-@media (min-width: 420px) {
-  .seats { grid-template-columns: repeat(15, 1fr); gap: 0.35rem; }
 }
 
 .seats i {
