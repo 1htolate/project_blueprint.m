@@ -17,6 +17,7 @@ function sanitizeQuery(raw) {
 
 export default async function Vault({ searchParams }) {
   const me = await requireMember();
+  const isOwner = me.codename.toLowerCase() === 'obsidian';
   const params = await searchParams;
   const q = sanitizeQuery(params.q);
   const sort = params.sort === 'oldest' ? 'oldest' : 'newest';
@@ -109,10 +110,13 @@ export default async function Vault({ searchParams }) {
         </form>
       </section>
 
-      <section>
-        <h2>Invite</h2>
-        <Invite />
-      </section>
+      {isOwner && (
+        <section>
+          <h2>Invite</h2>
+          <p className="lead">Only you can issue invite codes.</p>
+          <Invite />
+        </section>
+      )}
 
       <section>
         <form action={leave} className={s.form}>
