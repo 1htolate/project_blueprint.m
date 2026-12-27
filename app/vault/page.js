@@ -96,25 +96,29 @@ export default async function Vault({ searchParams }) {
       </section>
 
       <section>
-        <h2>Pitch an idea</h2>
-        <form action={pitch} className={s.form}>
-          <label>
-            Title
-            <input name="title" required maxLength={100} autoComplete="off" />
-          </label>
-          <label>
-            Description
-            <textarea name="body" rows={5} required maxLength={3000} />
-          </label>
-          <button>Publish idea</button>
-        </form>
+        <details className="panel">
+          <summary>New idea</summary>
+          <form action={pitch} className={s.form}>
+            <label>
+              Title
+              <input name="title" required maxLength={100} autoComplete="off" />
+            </label>
+            <label>
+              Description
+              <textarea name="body" rows={5} required maxLength={3000} />
+            </label>
+            <button>Publish idea</button>
+          </form>
+        </details>
       </section>
 
       {isOwner && (
         <section>
-          <h2>Invite</h2>
-          <p className="lead">Only you can issue invite codes.</p>
-          <Invite />
+          <details className="panel">
+            <summary>Invite</summary>
+            <p className="lead">Only you can issue invite codes.</p>
+            <Invite />
+          </details>
         </section>
       )}
 

@@ -87,20 +87,22 @@ export default async function Opportunities({ searchParams }) {
       </section>
 
       <section>
-        <h2>Post opportunity</h2>
-        <form action={createOpportunity} className={s.form}>
-          <label>Title<input name="title" required maxLength={120} autoComplete="off" /></label>
-          <label>Description<textarea name="body" required maxLength={3000} rows={4} /></label>
-          <label>Category
-            <select name="category" required>{CATS.map((c) => <option key={c}>{c}</option>)}</select>
-          </label>
-          <label>Type
-            <select name="kind" required>{KINDS.map((k) => <option key={k}>{k}</option>)}</select>
-          </label>
-          <label>Value / capital (optional)<input name="value_note" maxLength={120} placeholder="e.g. ~50k or trade" /></label>
-          <label>Support needed (optional)<textarea name="support_note" maxLength={300} rows={2} /></label>
-          <button>Publish</button>
-        </form>
+        <details className="panel">
+          <summary>New opportunity</summary>
+          <form action={createOpportunity} className={s.form}>
+            <label>Title<input name="title" required maxLength={120} autoComplete="off" /></label>
+            <label>Description<textarea name="body" required maxLength={3000} rows={4} /></label>
+            <label>Category
+              <select name="category" required>{CATS.map((c) => <option key={c}>{c}</option>)}</select>
+            </label>
+            <label>Type
+              <select name="kind" required>{KINDS.map((k) => <option key={k}>{k}</option>)}</select>
+            </label>
+            <label>Value / capital (optional)<input name="value_note" maxLength={120} placeholder="e.g. ~50k or trade" /></label>
+            <label>Support needed (optional)<textarea name="support_note" maxLength={300} rows={2} /></label>
+            <button>Publish</button>
+          </form>
+        </details>
       </section>
     </main>
   );

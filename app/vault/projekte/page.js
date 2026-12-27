@@ -32,18 +32,20 @@ export default async function Projects() {
       </section>
 
       <section>
-        <h2>New project</h2>
-        <form action={createProject} className={s.form}>
-          <label>Title<input name="title" required maxLength={100} /></label>
-          <label>Goal<textarea name="goal" required maxLength={2000} rows={4} /></label>
-          <label>From your idea (optional)
-            <select name="idea">
-              <option value="">None</option>
-              {ideas.map((i) => <option key={i.id} value={i.id}>{i.title}</option>)}
-            </select>
-          </label>
-          <button>Start project</button>
-        </form>
+        <details className="panel">
+          <summary>New project</summary>
+          <form action={createProject} className={s.form}>
+            <label>Title<input name="title" required maxLength={100} /></label>
+            <label>Goal<textarea name="goal" required maxLength={2000} rows={4} /></label>
+            <label>From your idea (optional)
+              <select name="idea">
+                <option value="">None</option>
+                {ideas.map((i) => <option key={i.id} value={i.id}>{i.title}</option>)}
+              </select>
+            </label>
+            <button>Start project</button>
+          </form>
+        </details>
       </section>
     </main>
   );

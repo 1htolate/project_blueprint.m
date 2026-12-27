@@ -18,24 +18,6 @@ export default async function Market() {
         <p className="lead">Quick seek / offer posts for capital, network, or execution — no real names.</p>
       </header>
 
-      <section>
-        <h2>New post</h2>
-        <form action={post} className={s.form} aria-label="Market post">
-          <label>
-            Type
-            <select name="kind">
-              <option value="Seeking">Seeking</option>
-              <option value="Offering">Offering</option>
-            </select>
-          </label>
-          <label>
-            Description
-            <textarea name="body" required maxLength={500} rows={3} placeholder="What are you seeking or offering?" />
-          </label>
-          <button>Post</button>
-        </form>
-      </section>
-
       <section aria-label="Listings">
         <h2>Listings</h2>
         {rows.length === 0 && <p className="empty">No listings yet.</p>}
@@ -45,6 +27,26 @@ export default async function Market() {
             <strong>{r.codename}</strong>: {r.body}
           </p>
         ))}
+      </section>
+
+      <section>
+        <details className="panel">
+          <summary>New post</summary>
+          <form action={post} className={s.form} aria-label="Market post">
+            <label>
+              Type
+              <select name="kind">
+                <option value="Seeking">Seeking</option>
+                <option value="Offering">Offering</option>
+              </select>
+            </label>
+            <label>
+              Description
+              <textarea name="body" required maxLength={500} rows={3} placeholder="What are you seeking or offering?" />
+            </label>
+            <button>Post</button>
+          </form>
+        </details>
       </section>
     </main>
   );

@@ -18,18 +18,6 @@ export default async function Lounge() {
         <p className="lead">Short notes to the circle — under your codename only.</p>
       </header>
 
-      <section>
-        <h2>Post</h2>
-        <form action={post} className={s.form} aria-label="Send message">
-          <input type="hidden" name="kind" value="chat" />
-          <label>
-            Message
-            <input name="body" required maxLength={500} placeholder="Write a message" autoComplete="off" />
-          </label>
-          <button>Send</button>
-        </form>
-      </section>
-
       <section aria-label="Messages">
         <h2>Feed</h2>
         {rows.length === 0 && <p className="empty">Quiet for now.</p>}
@@ -38,6 +26,20 @@ export default async function Lounge() {
             <strong>{r.codename}</strong>: {r.body}
           </p>
         ))}
+      </section>
+
+      <section>
+        <details className="panel">
+          <summary>New message</summary>
+          <form action={post} className={s.form} aria-label="Send message">
+            <input type="hidden" name="kind" value="chat" />
+            <label>
+              Message
+              <input name="body" required maxLength={500} placeholder="Write a message" autoComplete="off" />
+            </label>
+            <button>Send</button>
+          </form>
+        </details>
       </section>
     </main>
   );
