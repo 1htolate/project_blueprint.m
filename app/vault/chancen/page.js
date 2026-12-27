@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { sql } from '../../../lib/db';
+import { getLang, t } from '../../../lib/i18n';
 import { requireMember } from '../../../lib/session';
+import { translate } from '../../../lib/translate';
 import { createOpportunity } from './actions';
 import s from '../../zugang/zugang.module.css';
 
@@ -14,6 +16,8 @@ function sanitize(raw) {
 
 export default async function Opportunities({ searchParams }) {
   await requireMember();
+  const { m } = await t();
+  const lang = await getLang();
   const params = await searchParams;
   const q = sanitize(params.q);
   const category = CATS.includes(params.category) ? params.category : '';
@@ -32,55 +36,57 @@ export default async function Opportunities({ searchParams }) {
     order by o.id desc
     limit 100`;
 
+  const titles = await Promise.all(rows.map((r) => translate(r.title, lang)));
+
   return (
     <main>
       <header className="page-head">
-        <h2>Opportunities</h2>
-        <p className="lead">Structured offers and requests. Quick posts stay in Market.</p>
+        <h2>{m.oppsTitle}</h2>
+        <p className="lead">{m.oppsLead}</p>
       </header>
 
-      <section aria-label="Filter">
-        <h2>Filter</h2>
+      <section aria-label={m.filter}>
+        <h2>{m.filter}</h2>
         <form method="get" className={s.form} role="search">
-          <label>Search<input name="q" type="search" defaultValue={q} maxLength={80} placeholder="Title or description" /></label>
-          <label>Category
+          <label>{m.search}<input name="q" type="search" defaultValue={q} maxLength={80} placeholder={m.searchPh} /></label>
+          <label>{m.category}
             <select name="category" defaultValue={category}>
-              <option value="">All</option>
+              <option value="">{m.all}</option>
               {CATS.map((c) => <option key={c}>{c}</option>)}
             </select>
           </label>
-          <label>Type
+          <label>{m.type}
             <select name="kind" defaultValue={kind}>
-              <option value="">All</option>
+              <option value="">{m.all}</option>
               {KINDS.map((k) => <option key={k}>{k}</option>)}
             </select>
           </label>
-          <label>Status
+          <label>{m.status}
             <select name="status" defaultValue={status}>
-              <option value="">All</option>
+              <option value="">{m.all}</option>
               {STATUSES.map((st) => <option key={st}>{st}</option>)}
             </select>
           </label>
-          <button type="submit">Apply</button>
-          {(q || category || kind || status) && <p><Link href="/vault/chancen">Clear filters</Link></p>}
+          <button type="submit">{m.apply}</button>
+          {(q || category || kind || status) && <p><Link href="/vault/chancen">{m.clearFilters}</Link></p>}
         </form>
       </section>
 
-      <section aria-label="List">
-        <h2>Listings</h2>
+      <section aria-label={m.listings}>
+        <h2>{m.listings}</h2>
         {rows.length === 0 && !q && !category && !kind && !status && (
-          <p className="empty">No opportunities yet. Post the first one.</p>
+          <p className="empty">{m.noOpps}</p>
         )}
         {rows.length === 0 && (q || category || kind || status) && (
-          <p className="empty">No matches for these filters.</p>
+          <p className="empty">{m.noMatches}</p>
         )}
-        {rows.map((r) => (
+        {rows.map((r, i) => (
           <p className="post" key={r.id}>
             <span className="tag">{r.kind}</span>
             <span className="tag">{r.category}</span>
             <span className="tag">{r.status}</span>
             {' '}
-            <Link href={`/vault/chancen/${r.id}`}>{r.title}</Link>
+            <Link href={`/vault/chancen/${r.id}`}>{titles[i]}</Link>
             <span className="lead"> · {r.codename}</span>
           </p>
         ))}
@@ -88,19 +94,19 @@ export default async function Opportunities({ searchParams }) {
 
       <section>
         <details className="panel">
-          <summary>New opportunity</summary>
+          <summary>{m.newOpp}</summary>
           <form action={createOpportunity} className={s.form}>
-            <label>Title<input name="title" required maxLength={120} autoComplete="off" /></label>
-            <label>Description<textarea name="body" required maxLength={3000} rows={4} /></label>
-            <label>Category
+            <label>{m.title}<input name="title" required maxLength={120} autoComplete="off" /></label>
+            <label>{m.body}<textarea name="body" required maxLength={3000} rows={4} /></label>
+            <label>{m.category}
               <select name="category" required>{CATS.map((c) => <option key={c}>{c}</option>)}</select>
             </label>
-            <label>Type
+            <label>{m.type}
               <select name="kind" required>{KINDS.map((k) => <option key={k}>{k}</option>)}</select>
             </label>
-            <label>Value / capital (optional)<input name="value_note" maxLength={120} placeholder="e.g. ~50k or trade" /></label>
-            <label>Support needed (optional)<textarea name="support_note" maxLength={300} rows={2} /></label>
-            <button>Publish</button>
+            <label>{m.valueNote}<input name="value_note" maxLength={120} /></label>
+            <label>{m.supportNote}<textarea name="support_note" maxLength={300} rows={2} /></label>
+            <button>{m.publishOpp}</button>
           </form>
         </details>
       </section>

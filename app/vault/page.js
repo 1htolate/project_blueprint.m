@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { sql } from '../../lib/db';
+import { getLang, t } from '../../lib/i18n';
 import { requireMember } from '../../lib/session';
+import { translate } from '../../lib/translate';
 import { leave } from '../zugang/actions';
 import { pitch } from './actions';
 import Invite from './invite';
@@ -17,6 +19,8 @@ function sanitizeQuery(raw) {
 
 export default async function Vault({ searchParams }) {
   const me = await requireMember();
+  const { m } = await t();
+  const lang = await getLang();
   const isOwner = me.codename.toLowerCase() === 'obsidian';
   const params = await searchParams;
   const q = sanitizeQuery(params.q);
@@ -53,61 +57,61 @@ export default async function Vault({ searchParams }) {
           join members m on m.id = i.owner
           order by i.id desc`;
 
+  const titles = await Promise.all(ideas.map((i) => translate(i.title, lang)));
+
   return (
     <main>
       <header className="page-head">
-        <h2>The Vault</h2>
-        <p className="lead">Welcome, {me.codename}.</p>
+        <h2>{m.vaultTitle}</h2>
+        <p className="lead">{m.welcome(me.codename)}</p>
       </header>
 
-      <section aria-label="Find ideas">
-        <h2>Find ideas</h2>
+      <section aria-label={m.findIdeas}>
+        <h2>{m.findIdeas}</h2>
         <form method="get" className={s.form} role="search">
           <label>
-            Search
-            <input name="q" type="search" defaultValue={q} maxLength={80} placeholder="Title or description" autoComplete="off" />
+            {m.search}
+            <input name="q" type="search" defaultValue={q} maxLength={80} placeholder={m.searchPh} autoComplete="off" />
           </label>
           <label>
-            Sort
+            {m.sort}
             <select name="sort" defaultValue={sort}>
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
+              <option value="newest">{m.newest}</option>
+              <option value="oldest">{m.oldest}</option>
             </select>
           </label>
-          <button type="submit">Filter</button>
+          <button type="submit">{m.filter}</button>
           {(q || sort === 'oldest') && (
-            <p><Link href="/vault">Reset filters</Link></p>
+            <p><Link href="/vault">{m.resetFilter}</Link></p>
           )}
         </form>
       </section>
 
-      <section aria-label="Ideas">
-        <h2>Ideas</h2>
-        {ideas.length === 0 && !q && <p className="empty">No ideas yet. Be the first.</p>}
-        {ideas.length === 0 && q && <p className="empty">No results for “{q}”.</p>}
-        {ideas.map((i) => (
+      <section aria-label={m.ideas}>
+        <h2>{m.ideas}</h2>
+        {ideas.length === 0 && !q && <p className="empty">{m.noIdeas}</p>}
+        {ideas.length === 0 && q && <p className="empty">{m.noHits(q)}</p>}
+        {ideas.map((i, idx) => (
           <p className="post" key={i.id}>
-            <Link href={`/vault/${i.id}`}>{i.title}</Link>
-            <span className="lead">
-              {' '}· {i.codename} · {i.contributions === 1 ? '1 contribution' : `${i.contributions} contributions`}
-            </span>
+            <Link href={`/vault/${i.id}`}>{titles[idx]}</Link>
+            <span className="lead"> · {i.codename} · {m.contrib(i.contributions)}</span>
           </p>
         ))}
       </section>
 
       <section>
         <details className="panel">
-          <summary>New idea</summary>
+          <summary>{m.newIdea}</summary>
           <form action={pitch} className={s.form}>
             <label>
-              Title
+              {m.title}
               <input name="title" required maxLength={100} autoComplete="off" />
             </label>
             <label>
-              Description
+              {m.body}
               <textarea name="body" rows={5} required maxLength={3000} />
             </label>
-            <button>Publish idea</button>
+            <button>{m.publish}</button>
           </form>
         </details>
       </section>
@@ -115,8 +119,8 @@ export default async function Vault({ searchParams }) {
       {isOwner && (
         <section>
           <details className="panel">
-            <summary>Invite</summary>
-            <p className="lead">Only you can issue invite codes.</p>
+            <summary>{m.invite}</summary>
+            <p className="lead">{m.inviteOnly}</p>
             <Invite />
           </details>
         </section>
@@ -124,7 +128,7 @@ export default async function Vault({ searchParams }) {
 
       <section>
         <form action={leave} className={s.form}>
-          <button type="submit">Sign out</button>
+          <button type="submit">{m.logout}</button>
         </form>
       </section>
     </main>
