@@ -8,7 +8,7 @@ import { pitch } from './actions';
 import Invite from './invite';
 import s from '../zugang/zugang.module.css';
 
-export const metadata = { title: 'The Vault', robots: { index: false } };
+export const metadata = { title: 'Build together', robots: { index: false } };
 
 function sanitizeQuery(raw) {
   return String(raw ?? '')
